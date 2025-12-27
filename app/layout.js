@@ -1,15 +1,17 @@
+// app/layout.js
+import Footer from "../components/footer"
+import Header from "../components/header"
 import "./globals.css"
-
-export const metadata = {
-  title: "Care.xyz - Reliable Care Services",
-  description: "Find and hire trusted caretakers for babysitting, elderly care, and special care services",
-    generator: 'v0.app'
-}
+// import Header from "../components/Header" // আপনার কম্পোনেন্ট পাথ চেক করুন
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <Header /> {/* শুধু এখানেই থাকবে */}
+        <main>{children}</main>
+        <Footer></Footer>
+      </body>
     </html>
   )
 }

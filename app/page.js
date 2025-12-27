@@ -1,7 +1,7 @@
 "use client"
 
-import Header from "@/components/header"
-import Footer from "@/components/footer"
+// import Header from "@/components/header"
+// import Footer from "@/components/footer"
 import { useState } from "react"
 import Link from "next/link"
 
@@ -59,7 +59,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      {/* <Header /> */}
 
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/10 to-background py-12 md:py-20">
@@ -203,7 +203,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }

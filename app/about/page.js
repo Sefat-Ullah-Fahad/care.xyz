@@ -1,12 +1,12 @@
 "use client"
 
-import Header from "@/components/header"
-import Footer from "@/components/footer"
+// import Header from "@/components/header"
+// import Footer from "@/components/footer"
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      {/* <Header /> */}
 
       <main className="flex-1 container mx-auto px-4 py-12">
         <div className="max-w-3xl mx-auto">
@@ -109,7 +109,7 @@ export default function AboutPage() {
         </div>
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }

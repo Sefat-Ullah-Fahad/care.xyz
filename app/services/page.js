@@ -1,6 +1,6 @@
 "use client"
 
-import Header from "@/components/header"
+// import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Link from "next/link"
 import { useState } from "react"
@@ -41,7 +41,7 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      {/* <Header /> */}
 
       <main className="flex-1 container mx-auto px-4 py-12">
         <h1 className="text-4xl font-bold mb-8 text-balance">Our Services</h1>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
         </div>
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }

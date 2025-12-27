@@ -1,7 +1,7 @@
 "use client"
 
-import Header from "@/components/header"
-import Footer from "@/components/footer"
+// import Header from "@/components/header"
+// import Footer from "@/components/footer"
 import Link from "next/link"
 import { useState, useEffect } from "react"
 
@@ -93,7 +93,7 @@ export default function MyBookingsPage() {
   if (!user) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Header />
+        
         <main className="flex-1 flex items-center justify-center py-12 px-4">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">Please log in to view your bookings</h1>
@@ -102,14 +102,14 @@ export default function MyBookingsPage() {
             </Link>
           </div>
         </main>
-        <Footer />
+        {/* <Footer /> */}
       </div>
     )
   }
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      
 
       <main className="flex-1 container mx-auto px-4 py-8">
         {/* Header */}
@@ -293,7 +293,7 @@ export default function MyBookingsPage() {
         )}
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }
