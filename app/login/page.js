@@ -1,7 +1,7 @@
 "use client"
 
-import Header from "@/components/header"
-import Footer from "@/components/footer"
+// import Header from "@/components/header"
+// import Footer from "@/components/footer"
 import Link from "next/link"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
@@ -61,7 +61,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      {/* <Header /> */}
 
       <main className="flex-1 flex items-center justify-center py-12 px-4">
         <div className="w-full max-w-md">
@@ -160,7 +160,7 @@ export default function LoginPage() {
         </div>
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }

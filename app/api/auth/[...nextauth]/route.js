@@ -25,7 +25,16 @@ export const authOptions = {
       password: { label: "Password", type: "password" }
     },
     async authorize(credentials, req) {
+      const {username, password} = credentials
      
+      const user = userList.find((u) => u.name == username)
+      if(!user) return null
+
+      const isPasswordOk = user.password == password
+
+      if(isPasswordOk){
+        return user
+      }
         // my own login logic
       return null
     }

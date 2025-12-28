@@ -1,65 +1,30 @@
-"use client"
+// "use client"
 
 // import Header from "@/components/header"
 // import Footer from "@/components/footer"
-import { useState } from "react"
+// import { useState } from "react"
 import Link from "next/link"
+import User from "../components/User"
+import { getServerSession } from "next-auth"
+import { authOptions } from "./api/auth/[...nextauth]/route"
 
-export default function HomePage() {
-  const [testimonials] = useState([
-    {
-      id: 1,
-      name: "Sarah Johnson",
-      role: "Parent",
-      text: "Care.xyz made finding a reliable babysitter so easy. My kids absolutely love their caretaker!",
-      rating: 5,
-    },
-    {
-      id: 2,
-      name: "Michael Chen",
-      role: "Family Member",
-      text: "The elderly care service for my mother is exceptional. Professional, caring, and dependable.",
-      rating: 5,
-    },
-    {
-      id: 3,
-      name: "Emma Rodriguez",
-      role: "Parent",
-      text: "Best platform for booking childcare. The booking process is seamless and the background checks are thorough.",
-      rating: 5,
-    },
-  ])
+export default async function HomePage() {
 
-  const [services] = useState([
-    {
-      id: "baby-care",
-      title: "Baby Care",
-      description: "Professional babysitters for your little ones with first aid certification",
-      hourlyRate: 15,
-      icon: "👶",
-      benefits: ["Safe & Certified", "24/7 Availability", "Trusted Caretakers"],
-    },
-    {
-      id: "elderly-care",
-      title: "Elderly Care",
-      description: "Compassionate care for seniors with experience in health management",
-      hourlyRate: 18,
-      icon: "👴",
-      benefits: ["Experienced Staff", "Health Monitoring", "Companionship"],
-    },
-    {
-      id: "sick-care",
-      title: "Sick People Care",
-      description: "Specialized care for those recovering or managing chronic conditions",
-      hourlyRate: 20,
-      icon: "🏥",
-      benefits: ["Medical Knowledge", "Patient Care", "Recovery Support"],
-    },
-  ])
+  const session = await getServerSession(authOptions)
+ 
 
+ 
   return (
     <div className="min-h-screen flex flex-col">
       {/* <Header /> */}
+      
+    <User></User>
+    <hr />
+    <div>
+        <h1>User server</h1>
+        <div className=" border-2 ">{JSON.stringify(session)}</div>
+    </div>
+      
 
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/10 to-background py-12 md:py-20">
@@ -81,6 +46,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
 
       {/* Stats Section */}
       <section className="py-12 md:py-16 bg-card border-b border-border">
@@ -104,33 +70,7 @@ export default function HomePage() {
 
       {/* Services Section */}
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-balance">Our Services</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {services.map((service) => (
-              <div key={service.id} className="bg-card rounded-lg border border-border p-6 hover:shadow-lg transition">
-                <div className="text-5xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                <p className="text-muted-foreground mb-4">{service.description}</p>
-                <p className="text-2xl font-bold text-primary mb-6">${service.hourlyRate}/hr</p>
-                <ul className="space-y-2 mb-6">
-                  {service.benefits.map((benefit, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-sm">
-                      <span className="text-primary">✓</span>
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={`/service/${service.id}`}
-                  className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition text-center font-semibold"
-                >
-                  Learn More
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
+       <h2>services</h2>
       </section>
 
       {/* About Section */}
@@ -158,25 +98,7 @@ export default function HomePage() {
 
       {/* Testimonials Section */}
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-balance">What Our Families Say</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className="bg-card rounded-lg border border-border p-6">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <span key={i} className="text-primary text-lg">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-muted-foreground mb-4">{testimonial.text}</p>
-                <p className="font-bold">{testimonial.name}</p>
-                <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+       <h2>testimonials</h2>
       </section>
 
       {/* CTA Section */}
